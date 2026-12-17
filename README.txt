@@ -1,9 +1,9 @@
-OVERLOAD LOCAL — v2.0
+OVERLOAD LOCAL v2.1
 ====================
 A private, on-device gym log. No app account, backend, keys, subscription or workout-data sync.
 
-QUICK START (computer)
-Open Overload-Local-preview.html in a normal browser. It contains the entire app, and makes no API calls. Some browsers restrict storage for local HTML files; heed the storage warning. This is a preview, not a reliable way to install an iPhone Home Screen web app. Export a JSON backup if you enter real data in the preview.
+UPDATING AN EXISTING INSTALLATION
+Keep your existing Home Screen app and address. In Settings, use Export full backup (JSON) and save the file outside the app. Close other windows of Overload. Open the app while online, close it and reopen it to load the new offline assets. Settings shows Overload Local 2.1 once updated. Do not uninstall the app or clear website data to update it.
 
 INSTALL ON IPHONE (free, recommended: GitHub Pages)
 The app needs an HTTPS address for reliable Home Screen installation and offline caching. GitHub Pages requires one free GitHub account if you do not already have one. No Supabase, Apple developer account, app login or other account is needed. If you already have a trusted HTTPS static website host, you can use that instead, with no new account. Prefer a dedicated origin, not a site shared with untrusted scripts.
@@ -17,10 +17,17 @@ The app needs an HTTPS address for reliable Home Screen installation and offline
 7. Optional: Settings > Request persistent storage. Availability and approval are controlled by the browser. A successful request reduces eviction risk but is not a backup.
 
 EVERYDAY USE
-Workouts: create a routine, add exercises and planned sets, then start. Type weight in pounds and reps after each set. Grey placeholders are previous logged values, not actual entered values. No checkboxes or timers. Add/remove sets and exercises as needed; finish to save. Partial sets must be completed or cleared before saving.
-History: view 365-day attendance, monthly counts, and all saved sessions. Edit or log past sessions.
-Progress: select an exercise and metric (heaviest weight, volume, total reps, maximum reps, estimated 1RM). Select a period. The 1RM is an estimate, not an instruction to lift that weight.
-Settings: dark/light mode, backup export/restore, CSV export, and storage protection request.
+Create a routine or start an empty workout. For strength sets, enter weight in pounds and reps. Use 0 lb for bodyweight. Grey values show previous entries and are never submitted automatically.
+
+Tap Add note on an exercise, or tap its one-line note to edit it. Notes are saved with the draft. Finishing a workout with a logged set carries the note forward to the next workout with that exercise, even in a different routine. Clear the text and log the exercise to remove the reminder. History preserves earlier notes.
+
+In Add exercise, choose Cardio or Static holds to find timed movements. To make a timed custom exercise, choose either group when creating it. For an existing custom movement, tap its type beside the note and choose Cardio or Static holds. This keeps its ID and earlier records.
+
+Use the two halves of Time for minutes and seconds. You can enter just minutes, just seconds, or both. Seconds run from 00 to 59. Weight and reps are optional when time is entered. For a set without a time, enter both weight and reps. Empty sets are skipped.
+
+History shows attendance, monthly counts, saved notes and individual sets. You can edit workouts or log past sessions.
+Progress includes total time and longest set for timed exercises. Cardio defaults to total time and static holds to longest set once time has been logged. The original weight, volume, reps and estimated 1RM charts remain available. Missing values are excluded from calculations.
+Settings includes appearance, storage protection, JSON backup and restore, and CSV export with time in seconds and notes.
 
 PRIVACY AND BACKUPS
 - Workout records and drafts are saved locally using browser storage. No analytics, advertising, external libraries or workout-data uploads. A Content Security Policy blocks application network connections. Only static app assets are downloaded/cached; the hosting provider can still see normal website requests such as IP address and access time. Hosting code is public on free GitHub Pages; your stored workouts are not part of that code.
@@ -29,8 +36,8 @@ PRIVACY AND BACKUPS
 - No cross-device sync. Browser storage can be removed by the OS, clearing website data, uninstalling the app, or moving to another address. Use backup/restore to migrate. When upgrading, keep the same HTTPS address and export your backup first. Old local guest data at the same origin can be read by this build; old signed-in cloud-account data is not automatically migrated. Export from the old version and restore if needed.
 - Storage failure triggers a warning; a failed final workout save retains the draft. Export immediately if storage fails. This is not a guarantee against device loss, browser bugs, malicious hosting updates or every possible security flaw.
 
-TESTING
-Browser tests in a simulated storage environment passed routine creation, logging, placeholders, draft recovery, history, graph values, editing/backdating, theme, malicious-name escaping, malformed backup rejection, backup restoration, CSP outbound request blocking and storage failure recovery. Service-worker offline asset caching passed a simulated test. Live page navigation is blocked in the test environment, so actual HTTPS hosting, iOS installation and offline startup have not been verified on a physical iPhone. Follow step 6 before relying on the app.
+COMPATIBILITY
+This release keeps the existing app address, local storage key and exercise IDs. It reads v2.0 backups and active drafts. Loading the app does not rewrite the workout database. Use v2.1 or newer when restoring workouts with times. If the app cannot read saved data, it pauses writes and offers to download the original stored copy for recovery.
 
 Official instructions:
 https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
